@@ -1327,6 +1327,9 @@ func domainNameValid(s string, constraint bool) bool {
 			// Invalid character.
 			return false
 		}
+		if i < len(s) && s[i] == '@' {
+			return false
+		}
 		if i == len(s) || s[i] == '.' {
 			labelLen := i
 			if lastDot >= 0 {

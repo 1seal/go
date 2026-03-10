@@ -432,6 +432,9 @@ func domainToReverseLabels(domain string) (reverseLabels []string, ok bool) {
 				// Invalid character.
 				return nil, false
 			}
+			if c == '@' {
+				return nil, false
+			}
 		}
 	}
 
