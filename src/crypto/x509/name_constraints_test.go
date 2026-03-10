@@ -1607,7 +1607,20 @@ var nameConstraintsTests = []nameConstraintsTest{
 		leaf:          leafSpec{sans: []string{"dns:.example.com"}},
 		expectedError: "cannot parse dnsName \".example.com\"",
 	},
-	// #86: URIs with IPv6 addresses with zones and ports are rejected
+	// #86: An invalid DNS SAN containing '@' is rejected before excluded DNS
+	// constraints are evaluated.
+	{
+		roots: []constraintsSpec{
+			{
+				bad: []string{"dns:blocked.example"},
+			},
+		},
+		leaf: leafSpec{
+			sans: []string{"dns:user@blocked.example"},
+		},
+		expectedError: "cannot parse dnsName \"user@blocked.example\"",
+	},
+	// #87: URIs with IPv6 addresses with zones and ports are rejected
 	{
 		roots: []constraintsSpec{
 			{

@@ -295,6 +295,8 @@ func TestDomainNameValid(t *testing.T) {
 		{"period, constraint", ".", true, false}, // TODO(roland): not entirely clear if this is a valid constraint (require at least one label?)
 		{"valid, name", "a.b.c", false, true},
 		{"valid, constraint", "a.b.c", true, true},
+		{"@ in name", "user@example.com", false, false},
+		{"@ in constraint", "user@example.com", true, false},
 		{"leading period, name", ".a.b.c", false, false},
 		{"leading period, constraint", ".a.b.c", true, true},
 		{"trailing period, name", "a.", false, false},
